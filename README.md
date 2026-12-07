@@ -106,3 +106,17 @@ Vercel y medir el rendimiento con Lighthouse. La vista Mosaico sigue pendiente.
 **Interpretación inicial:** 
 La aplicación parte con una base sólida en accesibilidad y buenas prácticas. 
 Como oportunidades de mejora para la siguiente unidad se identifican el tiempo de renderizado inicial  y la estabilidad visual al cargar las imágenes de banderas. 
+
+# s38
+## Antes
+![alt text](Evidenias/s38/antes.png)
+## Despues
+![alt text](Evidenias/s38/despues.png)
+
+| Indicador | Antes | Después |
+|---|---:|---:|
+| Tiempo de render del commit | 2.6 ms | 2.0 ms |
+| Instancias `CountryCard` identificadas visualmente | 3 | 2 (conteo preliminar) |
+| Componente que causó la actualización | `HomePage` | `HomePage` |
+
+La diferencia observada en el tiempo de render es de aproximadamente 0.6 ms. Esto equivale a una reducción aproximada del 23.1 % entre los valores mostrados en estas dos capturas. Es una observación de estas mediciones y no demuestra por sí sola una mejora equivalente en el rendimiento global de la aplicación.

@@ -1,4 +1,4 @@
-import { useCallback, useState, type JSX } from 'react';
+import { useCallback, useMemo, useState, type JSX } from 'react';
 import { CountryGrid } from '../components/organisms/CountryGrid';
 import { Header } from '../components/organisms/Header';
 import { useCountries } from '../hooks/useCountries';
@@ -75,12 +75,19 @@ export function HomePage(): JSX.Element {
   const { isFavorite, favoritesCount } = useFavorites();
   const [onlyFavorites, setOnlyFavorites] = useState<boolean>(false);
   const [visibleCount, setVisibleCount] = useState<number>(COUNTRIES_PER_BATCH);
-  const displayedCountries = onlyFavorites
-    ? visibleCountries.filter((country) =>
-        isFavorite(country.codes?.alpha_2 ?? ''),
-      )
-    : visibleCountries;
-  const countriesToShow = displayedCountries.slice(0, visibleCount);
+  const displayedCountries = useMemo(
+    () =>
+      onlyFavorites
+        ? visibleCountries.filter((country) =>
+            isFavorite(country.codes?.alpha_2 ?? ''),
+          )
+        : visibleCountries,
+    [isFavorite, onlyFavorites, visibleCountries],
+  );
+  const countriesToShow = useMemo(
+    () => displayedCountries.slice(0, visibleCount),
+    [displayedCountries, visibleCount],
+  );
   const nextBatchCount = Math.min(
     COUNTRIES_PER_BATCH,
     displayedCountries.length - countriesToShow.length,

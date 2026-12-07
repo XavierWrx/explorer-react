@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { memo, type JSX } from "react";
 import type { Country } from '../../types/country';
 import { CountryCard } from '../molecules/CountryCard';
 
@@ -6,7 +6,9 @@ export interface CountryGridProps {
   countries: Country[];
 }
 
-export function CountryGrid({ countries }: CountryGridProps): JSX.Element {
+export const CountryGrid = memo(function CountryGrid({
+  countries,
+}: CountryGridProps): JSX.Element {
   return (
     <section
       id="country-container"
@@ -21,4 +23,4 @@ export function CountryGrid({ countries }: CountryGridProps): JSX.Element {
       ))}
     </section>
   );
-}
+});
