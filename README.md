@@ -109,9 +109,9 @@ Como oportunidades de mejora para la siguiente unidad se identifican el tiempo d
 
 # s38
 ## Antes
-![alt text](Evidenias/s38/antes.png)
+![alt text](./Evidencias/s38/antes.png)
 ## Despues
-![alt text](Evidenias/s38/despues.png)
+![alt text](./Evidencias/s38/despues.png)
 
 | Indicador | Antes | Después |
 |---|---:|---:|
