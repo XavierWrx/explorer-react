@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { memo, type JSX } from "react";
 import { Link } from "react-router-dom";
 import type { Country } from "../../types/country";
 
@@ -12,7 +12,9 @@ interface CountryCardProps {
   country: Country;
 }
 
-export function CountryCard({ country }: CountryCardProps): JSX.Element {
+export const CountryCard = memo(function CountryCard({
+  country,
+}: CountryCardProps): JSX.Element {
   const name = country.names?.common || "Desconocido";
   const code = country.codes?.alpha_2 || "N/A";
   const flagUrl = country.flag?.url_svg || placeholderIcon;
@@ -79,4 +81,4 @@ export function CountryCard({ country }: CountryCardProps): JSX.Element {
       </Link>
     </article>
   );
-}
+});

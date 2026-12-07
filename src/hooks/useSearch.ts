@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Country } from '../types/country';
 import { filterCountries } from '../utils/filter';
 
@@ -31,23 +31,22 @@ export function useSearch(countries: Country[]): UseSearchReturn {
 
   const hasActiveFilters =
     debouncedQuery.trim() !== '' || debouncedRegion.trim() !== '';
-  const filteredCountries = filterCountries(
-    countries,
-    debouncedQuery,
-    debouncedRegion,
+  const visibleCountries: Country[] = useMemo(
+    (): Country[] => filterCountries(countries, debouncedQuery, debouncedRegion),
+    [countries, debouncedQuery, debouncedRegion],
   );
 
-  const clearFilters = () => {
+  const clearFilters = useCallback(() => {
     setQuery('');
     setRegion('');
-  };
+  }, []);
 
   return {
     query,
     setQuery,
     region,
     setRegion,
-    visibleCountries: filteredCountries,
+    visibleCountries,
     clearFilters,
     hasActiveFilters,
   };
