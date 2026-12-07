@@ -1,4 +1,4 @@
-import { useState, type JSX } from 'react';
+import { useCallback, useState, type JSX } from 'react';
 import { CountryGrid } from '../components/organisms/CountryGrid';
 import { Header } from '../components/organisms/Header';
 import { useCountries } from '../hooks/useCountries';
@@ -86,29 +86,29 @@ export function HomePage(): JSX.Element {
     displayedCountries.length - countriesToShow.length,
   );
 
-  const resetVisibleCount = (): void => {
+  const resetVisibleCount = useCallback((): void => {
     setVisibleCount(COUNTRIES_PER_BATCH);
-  };
+  }, []);
 
-  const handleSearch = (value: string): void => {
+  const handleSearch = useCallback((value: string): void => {
     resetVisibleCount();
     setQuery(value);
-  };
+  }, [resetVisibleCount, setQuery]);
 
-  const handleRegionChange = (value: string): void => {
+  const handleRegionChange = useCallback((value: string): void => {
     resetVisibleCount();
     setRegion(value);
-  };
+  }, [resetVisibleCount, setRegion]);
 
-  const handleClearFilters = (): void => {
+  const handleClearFilters = useCallback((): void => {
     resetVisibleCount();
     clearFilters();
-  };
+  }, [clearFilters, resetVisibleCount]);
 
-  const handleToggleFavorites = (): void => {
+  const handleToggleFavorites = useCallback((): void => {
     resetVisibleCount();
     setOnlyFavorites((current) => !current);
-  };
+  }, [resetVisibleCount]);
 
   return (
     <div>
